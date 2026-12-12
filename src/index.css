@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* تعریف دیزاین‌سیستم اختصاصی در Tailwind v4 */
+@theme {
+  /* ۱. تنظیم فونت پیش‌فرض کل پروژه */
+  --font-sans: 'Vazirmatn', sans-serif;
+
+  /* ۲. پالت رنگی اختصاصی داشبورد */
+  --color-canvas: #0b0f17;          /* پس‌زمینه اصلی کل صفحه */
+  --color-surface: #111827;         /* رنگ پس‌زمینه کارت‌ها و سایدبار */
+  --color-surface-hover: #1e293b;   /* حالت هاور کارت‌ها */
+  --color-border-subtle: rgba(255, 255, 255, 0.08); /* خطوط مرزی شیشه‌ای */
+
+  /* رنگ‌های تاکیدی و عملکردی */
+  --color-accent-blue: #3b82f6;       /* رنگ اصلی دکمه‌ها و تب فعال */
+  --color-accent-blue-hover: #2563eb; /* هاور دکمه‌ها */
+  --color-status-green: #10b981;      /* چراغ سبز آماده به کار */
+  --color-badge-amber: #f59e0b;       /* نشان چالش فنی حل‌شده */
+  --color-badge-purple: #8b5cf6;      /* نشان بخش در حال یادگیری */
+
+  /* تایپوگرافی */
+  --color-txt-main: #f8fafc;          /* متن‌های اصلی و تیترها */
+  --color-txt-muted: #94a3b8;         /* متن‌های توضیحی و فرعی */
+}
+
+/* استایل عمومی بدنه صفحه */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-txt-main);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
