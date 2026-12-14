@@ -1,6 +1,8 @@
 // src/App.jsx
 import React, { useState } from 'react';
 import DesktopSidebar from './layout/DesktopSidebar';
+import ProjectsSection from './sections/ProjectsView';
+import SkillsSection from './sections/SkillsView';
 export default function App() {
   const [activeTab, setActiveTab] = useState('projects');
 
@@ -10,15 +12,20 @@ export default function App() {
       <DesktopSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
       {/* محتوای اصلی */}
-      <main className="flex-1 lg:mr-64 p-8">
-        <div className="max-w-3xl border border-border-subtle bg-surface/40 rounded-xl p-6">
-          <h1 className="text-xl font-bold mb-2">
-            داشبورد فعال: {activeTab}
-          </h1>
-          <p className="text-sm text-txt-muted">
-            سایدبار با موفقیت و بدون هیچ پکیج اضافه‌ای لود شد. روی دکمه‌ها کلیک کنید تا عملکرد تغییر وضعیت را ببینید.
-          </p>
-        </div>
+      {/* ۲. محتوای متغیر بر اساس تب انتخابی */}
+      <main className="flex-1 lg:mr-64 p-6 lg:p-10 max-w-5xl transition-all">
+        {activeTab === 'projects' && <ProjectsSection />}
+        {activeTab === 'skills' && <SkillsSection />}
+        
+        {/* این بخش در مرحله بعد پیاده‌سازی می‌شود */}
+        {activeTab === 'about' && (
+          <div className="border border-border-subtle bg-surface/30 rounded-2xl p-8 text-center backdrop-blur-sm">
+            <h3 className="text-lg font-bold text-white mb-2">بخش درباره من</h3>
+            <p className="text-xs text-txt-muted">
+              در مرحله بعدی بیوگرافی مهندسی و رویکرد یادگیری را به این بخش اضافه می‌کنیم.
+            </p>
+          </div>
+        )}
       </main>
     </div>
   );
